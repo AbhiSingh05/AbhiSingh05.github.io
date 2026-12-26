@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { SimPreview } from "../components/SimPreview";
 import { Heading } from "../components/ui";
 import { useShowcase } from "../context/Showcase";
-import { simulations } from "../data/simulations";
+import { playground } from "../data/simulations";
 
 export function Playground() {
   const { openSim } = useShowcase();
@@ -10,7 +10,7 @@ export function Playground() {
     <section id="playground" aria-labelledby="h-play" className="wrap block-y">
       <Heading id="h-play" note="Eight working simulations. Each one runs in your browser on made-up data, and nothing is sent anywhere. Open one, press things, break something.">Technical playground</Heading>
       <ul className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4" data-tour="playground">
-        {simulations.map((s) => (
+        {playground.map((s) => (
           <li key={s.id} data-reveal="" className="group glass relative flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:border-cyan hover:shadow-[0_18px_50px_rgb(63_90_255/.28)]">
             <SimPreview id={s.id} className="aspect-[3/2] border-b border-line" />
             <div className="flex flex-1 flex-col p-5">

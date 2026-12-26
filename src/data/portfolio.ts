@@ -16,7 +16,7 @@ export const site = {
   url: "",
   title: "Abhishek Kumar Singh | Full Stack Developer",
   description:
-    "Portfolio of Abhishek Kumar Singh, full stack developer and cloud & DevOps enthusiast. Explore eight interactive engineering simulations, projects and experience.",
+    "Portfolio of Abhishek Kumar Singh, full stack developer and cloud & DevOps enthusiast. Explore interactive engineering simulations, an AI security demo, projects and experience.",
 };
 
 export const person = {
@@ -38,7 +38,6 @@ export const person = {
     { title: "Run", text: "Linux servers on AWS, including an OpenVPN server I deployed myself.", sim: "vpn" as const },
     { title: "Learn", text: "Enterprise software, SAP and testing inside a large industrial organisation.", href: "#experience" },
   ],
-  photo: { small: "images/profile-320.webp", large: "images/profile-580.webp", alt: "Portrait of Abhishek Kumar Singh in a dark blazer" },
 };
 
 export const links = {

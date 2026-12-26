@@ -1,5 +1,5 @@
 import { m } from "motion/react";
-import { ArrowDown, Download, Mail, Play } from "lucide-react";
+import { ArrowDown, Download, Mail, Play, ShieldCheck } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { Bit } from "../components/Bit";
@@ -8,6 +8,7 @@ import { usePreferences } from "../context/Preferences";
 import { useShowcase } from "../context/Showcase";
 import { asset } from "../data/drafts";
 import { links, person } from "../data/portfolio";
+import { tourLength } from "../data/tour";
 
 const HeroGlobe = lazy(() => import("../components/HeroGlobe"));
 
@@ -26,6 +27,26 @@ function Roles() {
     return () => clearTimeout(t);
   }, [still, back, shown, role, at]);
   return <><span className="sr-only">{person.roles.join(", ")}</span><span aria-hidden="true">{still ? role : role.slice(0, shown)}<i className="cursor ml-0.5 inline-block h-[1.05em] w-[.5ch] translate-y-[.16em] bg-lime" /></span></>;
+}
+
+/** Bit floats inside the globe, says hello and offers the tour. */
+function Guide({ started }: { started: boolean }) {
+  const { startTour, openSim } = useShowcase(), { still } = usePreferences(), [met, setMet] = useState(false);
+  useEffect(() => { if (!started) return; const t = setTimeout(() => setMet(true), 2800); return () => clearTimeout(t); }, [started]);
+  const asking = met || still;
+  return (
+    <div className="pointer-events-none absolute inset-0 grid place-content-center justify-items-center">
+      <button type="button" onClick={startTour} aria-label="Bit, the guide: start the tour" className="pointer-events-auto w-[clamp(8.5rem,38vw,12.5rem)] rounded-3xl transition-transform duration-300 hover:scale-105 lg:w-[12.5rem]"><Bit face="happy" waving={started && !met} /></button>
+      <div className="invite pointer-events-auto relative -mt-1 w-[19rem] rounded-xl border border-edge bg-raised px-4 py-3 text-center before:absolute before:-top-[7px] before:left-1/2 before:size-3 before:-translate-x-1/2 before:rotate-45 before:border-t before:border-l before:border-edge before:bg-raised before:content-['']">
+        <p className="font-bold [font-stretch:112%]">{asking ? "Want a tour?" : "Hi, I’m Bit!"}</p>
+        <p className="text-[.95rem] leading-snug text-muted">{asking ? `I will show you around in ${tourLength}.` : "I look after this portfolio."}</p>
+        <div className="mt-2.5 flex justify-center gap-2">
+          <button type="button" onClick={startTour} className="btn btn-main btn-small whitespace-nowrap"><Play size={15} /> Start tour</button>
+          <button type="button" onClick={() => openSim("aisec", "injection")} className="btn btn-small whitespace-nowrap"><ShieldCheck size={16} /> AI security</button>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function Hero({ started }: { started: boolean }) {
@@ -55,14 +76,7 @@ export function Hero({ started }: { started: boolean }) {
         </div>
         <m.div {...rise(3)} className="relative mx-auto aspect-square w-full max-w-[31rem] lg:-mr-6 lg:w-[calc(100%+1.5rem)]">
           <Suspense fallback={null}>{globe && <HeroGlobe />}</Suspense>
-          <div className="pointer-events-none absolute inset-0 m-auto size-[43%]">
-            <span className="absolute -inset-2.5 rounded-full bg-[conic-gradient(from_210deg,var(--cyan),var(--violet),var(--lime),var(--cyan))] opacity-90" />
-            <img src={asset(person.photo.small)} srcSet={`${asset(person.photo.small)} 320w, ${asset(person.photo.large)} 580w`} sizes="(min-width: 64rem) 14rem, 40vw" width={580} height={580} alt={person.photo.alt} fetchPriority="high" className="relative size-full rounded-full border-4 border-bg object-cover" />
-          </div>
-          <button type="button" onClick={startTour} aria-label="Start the portfolio tour" className="group absolute right-0 -bottom-2 flex items-end gap-1 text-left sm:right-1">
-            <span className="invite mb-7 rounded-xl border border-edge bg-raised px-3.5 py-2 leading-snug group-hover:border-cyan"><b className="block font-semibold">Hi, I’m Bit.</b><span className="text-[.95rem]">Want a tour?</span></span>
-            <Bit face="happy" waving className="w-20 sm:w-26" />
-          </button>
+          <Guide started={started} />
         </m.div>
       </div>
       <m.dl {...rise(6)} className="wrap mt-[clamp(2.5rem,6vh,4rem)] grid gap-x-10 gap-y-4 border-t border-line pt-5 sm:grid-cols-3">

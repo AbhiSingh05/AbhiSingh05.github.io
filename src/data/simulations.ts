@@ -60,5 +60,13 @@ export const simulations: SimInfo[] = [
     how: "Authentication asks who you are, authorisation asks what you may do. After a correct login the server signs a token holding your role and an expiry time. Every later request is checked: a changed or expired token gets 401, a valid token without the right role gets 403.",
     load: () => import("../simulations/auth"),
   },
+  {
+    id: "aisec", title: "AI security", card: "Attack an AI system, then switch its defences off.",
+    intro: "One AI system with a check at every step. Pick an attack, then switch the defences off: the same attack runs again. A scripted example, no real model is involved.",
+    how: "No single check catches everything, so each step has its own. Text from outside is treated as content, packages must match a known checksum, tools open only what the task needs, and replies are read before they leave. The monitor is there for whatever slips past: it limits the damage, brings back the last good version and suggests a new rule for a person to review.",
+    load: () => import("../simulations/aisec"),
+  },
 ];
+/** The AI security demo has a section of its own. */
+export const playground = simulations.filter((s) => s.id !== "aisec");
 export const simById = (id: SimId) => simulations.find((s) => s.id === id)!;

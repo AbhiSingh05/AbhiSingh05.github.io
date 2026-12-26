@@ -13,6 +13,7 @@ export interface TourStop {
 
 export const tourStops: TourStop[] = [
   { target: "[data-tour=intro]", title: "Meet Abhishek", text: "Full stack developer and cloud & DevOps enthusiast, currently an IT Intern at NTPC Dadri.", takes: 7 },
+  { target: "[data-sim-dialog]", sim: "aisec", title: "Can you trick an AI?", text: "A hidden line in a document tries to take over. The checks stop it. Then I switch them off.", takes: 13 },
   { target: "[data-tour=about]", title: "Build, run, learn", text: "Web applications, a self-hosted cloud server, and enterprise software from the inside.", takes: 7 },
   { target: "[data-tour=ntpc]", title: "IT Intern, NTPC Dadri", text: "Gate pass and asset systems, software testing and SAP, under the Prime Minister Internship Scheme.", takes: 8 },
   { target: "[data-tour=playground]", title: "The technical playground", text: "Eight simulations, all running in your browser. Let me open two of them.", takes: 7 },
@@ -24,3 +25,5 @@ export const tourStops: TourStop[] = [
   { target: "[data-tour=achievements]", title: "Beyond the code", text: "Rank 4 in a state cyber security championship, certifications, and time given to events and communities.", takes: 7 },
   { target: "[data-tour=contact]", title: "That’s the tour", text: "Like what you saw? This is the place to get in touch.", takes: 9 },
 ];
+/** For example "about 2 minutes". */
+export const tourLength = `about ${Math.round(tourStops.reduce((sum, s) => sum + s.takes, 0) / 60)} minutes`;

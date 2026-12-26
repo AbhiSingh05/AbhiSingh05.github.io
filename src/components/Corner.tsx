@@ -7,10 +7,10 @@ import { Bit } from "./Bit";
 
 /** What Bit says when a section is reached for the first time. */
 const LINES: Record<string, string> = {
-  about: "Want the short version? Press me for a tour.", experience: "Pick a duty to read more.", playground: "All of these really run. Open one.",
+  about: "Want the short version? Press me for a tour.", experience: "Pick a duty to read more.", "ai-security": "Open an attack, then switch the defences off.", playground: "All of these really run. Open one.",
   skills: "Pick a project or a skill.", projects: "Open a case study.", contact: "Thanks for reading this far!",
 };
-const IDS = ["top", "about", "experience", "playground", "skills", "projects", "education", "achievements", "contact"];
+const IDS = ["top", "about", "experience", "ai-security", "playground", "skills", "projects", "education", "achievements", "contact"];
 
 export function Corner() {
   const { startTour, tour, sim } = useShowcase(), active = useActiveSection(IDS);

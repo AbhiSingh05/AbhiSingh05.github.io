@@ -1,6 +1,6 @@
 # Abhishek Kumar Singh: interactive portfolio
 
-A static site built with React, TypeScript, Vite, Tailwind CSS, Motion, GSAP and Three.js. It has eight working
+A static site built with React, TypeScript, Vite, Tailwind CSS, Motion, GSAP and Three.js. It has nine working
 engineering simulations, a guided tour, dark and light themes, and one file that holds all personal content.
 
 ## Run it
@@ -35,7 +35,7 @@ Everything is in [`src/data/portfolio.ts`](src/data/portfolio.ts):
 | Export | Holds |
 | --- | --- |
 | `site` | Page title, optional address, description. Also feeds the sitemap, robots.txt, share card and structured data |
-| `person` | Name, roles, summary, profile photo |
+| `person` | Name, roles, summary |
 | `links` | GitHub, LinkedIn, email, phone, Instagram, resume |
 | `jobs` | Internships, responsibilities, photos |
 | `education` | The timeline |
@@ -43,11 +43,10 @@ Everything is in [`src/data/portfolio.ts`](src/data/portfolio.ts):
 | `projects` | Features, stack, case studies, architecture, repository and demo links, screenshots |
 | `achievements`, `gallery` | Certificates and photos |
 
-The tour is in `src/data/tour.ts`, the texts of the simulations are in `src/data/simulations.ts`.
+The tour is in `src/data/tour.ts`, the texts of the simulations are in `src/data/simulations.ts`, and the attacks of the AI security demo in `src/data/attacks.ts`.
 
 ### Files
 
-- **Profile photo:** replace `public/images/profile-320.webp` and `profile-580.webp` (square, 320 and 580 pixels).
 - **Resume:** put the PDF in `public/resume/` and set `links.resume`, for example `"resume/abhishek-kumar-singh.pdf"`. The download button then appears.
 - **Certificates:** put them in `public/certificates/` as WebP or JPEG and set `src`, for example `"certificates/nptel.webp"`.
 - **Event and workplace photos:** put them in `public/images/`. Only use NTPC photographs you have permission to publish.
@@ -68,7 +67,7 @@ be public; do not put real secrets in any `VITE_` variable, because they end up 
 src/
   components/    Shared pieces: header, tour, dialogs, guide, globe
   sections/      One file per page section
-  simulations/   Eight simulations, and engine/ which they all share
+  simulations/   Nine simulations, and engine/ which they all share
   hooks/         Scroll reveals, active section, visibility
   context/       Theme and motion, open simulation and tour
   data/          All content

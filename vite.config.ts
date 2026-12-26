@@ -17,7 +17,7 @@ function seo(): Plugin {
     name: person.name,
     jobTitle: "Full Stack Developer",
     description: person.headline,
-    ...(url && { url: `${url}/`, image: `${url}/${person.photo.large}` }),
+    ...(url && { url: `${url}/` }),
     address: { "@type": "PostalAddress", addressLocality: "Ghaziabad", addressCountry: "IN" },
     affiliation: { "@type": "CollegeOrUniversity", name: "Raj Kumar Goel Institute of Technology" },
     sameAs: [links.github, links.linkedin, links.instagram].filter(Boolean),

@@ -11,6 +11,7 @@ import { ShowcaseProvider } from "./context/Showcase";
 import { person } from "./data/portfolio";
 import { useReveal } from "./hooks/useReveal";
 import { About } from "./sections/About";
+import { AiSecurity } from "./sections/AiSecurity";
 import { Achievements } from "./sections/Achievements";
 import { Contact } from "./sections/Contact";
 import { Education } from "./sections/Education";
@@ -40,7 +41,7 @@ function Page() {
       <a href="#playground" className="fixed -top-20 left-4 z-50 rounded bg-lime px-4 py-3 font-semibold text-on-lime focus:top-4">Skip to the playground</a>
       <Sky />
       <Header />
-      <main ref={main}><Hero started={started} /><About /><Experience /><Playground /><Skills /><Projects /><Education /><Achievements /><Gallery /><Contact /></main>
+      <main ref={main}><Hero started={started} /><About /><Experience /><AiSecurity /><Playground /><Skills /><Projects /><Education /><Achievements /><Gallery /><Contact /></main>
       <footer className="wrap flex flex-wrap items-center justify-between gap-4 py-8 pb-24 text-muted"><p>© {new Date().getFullYear()} {person.name}</p><a href="#top" className="flex items-center gap-1.5 hover:text-cyan">Back to top <ArrowUp size={16} /></a></footer>
       <Corner />
       <SimDialog />

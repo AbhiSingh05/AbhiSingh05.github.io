@@ -43,8 +43,8 @@ function Body({ info }: { info: SimInfo }) {
 }
 function Loaded({ info, paused, onReady }: { info: SimInfo; paused: boolean; onReady: (c: { sim: Sim }) => void }) {
   const mod = use(loadSim(info)), sim = useMemo(() => makeSim(mod), [mod]), Panel = mod.Panel as unknown as FC<{ sim: Sim }>;
-  const { tour } = useShowcase(), touring = tour !== null;
-  useEffect(() => { onReady({ sim }); if (touring) sim.demo(); }, [sim, touring, onReady]);
+  const { tour, scene } = useShowcase(), touring = tour !== null;
+  useEffect(() => { onReady({ sim }); if (touring) sim.demo(); else if (scene) sim.cue(scene); }, [sim, touring, scene, onReady]);
   return (
     <>
       <div className="relative overflow-hidden rounded-xl border border-edge">

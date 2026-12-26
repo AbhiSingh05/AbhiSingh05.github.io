@@ -34,6 +34,8 @@ export abstract class Sim {
   abstract draw(p: Painter): void;
   /** Plays the simulation once by itself, for the card previews and the tour. */
   abstract demo(): void;
+  /** Starts with one particular scene, for simulations that have several. */
+  cue(_scene: string) {}
   /** Seconds until the demo may play again. */
   demoEvery = 8;
 }
