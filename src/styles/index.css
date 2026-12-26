@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+
+/* A night sky lit by signals: cyan for structure and links, violet for depth, lime for the one thing to press. */
+:root {
+  color-scheme: dark;
+  --bg: #070a1c; --raised: #0f1433; --glass: rgb(15 20 51 / .62); --line: #2a3268; --edge: #5b67be;
+  --ink: #eef0ff; --muted: #aeb6dc; --cyan: #3fe9ff; --violet: #a08eff; --lime: #c6ff4a; --on-lime: #101a00; --warn: #ff7a8f;
+  --bar: rgb(7 10 28 / .84); --grid: rgb(130 146 255 / .13);
+  --sky-1: rgb(104 78 255 / .42); --sky-2: rgb(0 165 235 / .3); --sky-3: rgb(226 58 176 / .22); --sky-4: rgb(30 205 150 / .2);
+}
+[data-theme=light] {
+  color-scheme: light;
+  --bg: #f3f4fc; --raised: #ffffff; --glass: rgb(255 255 255 / .74); --line: #cfd4ee; --edge: #7f89c9;
+  --ink: #12173a; --muted: #4d5684; --cyan: #075f7d; --violet: #5a41d6; --lime: #b9f23a; --on-lime: #101a00; --warn: #b3163a;
+  --bar: rgb(243 244 252 / .86); --grid: rgb(70 84 190 / .13);
+  --sky-1: rgb(150 130 255 / .34); --sky-2: rgb(90 200 245 / .3); --sky-3: rgb(245 150 215 / .2); --sky-4: rgb(120 225 185 / .24);
+}
+@theme inline {
+  --font-sans: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --color-bg: var(--bg); --color-raised: var(--raised); --color-glass: var(--glass); --color-line: var(--line); --color-edge: var(--edge);
+  --color-ink: var(--ink); --color-muted: var(--muted); --color-cyan: var(--cyan); --color-violet: var(--violet); --color-lime: var(--lime);
+  --color-on-lime: var(--on-lime); --color-warn: var(--warn);
+}
+
+@layer base {
+  html { scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font-sans); }
+  h1, h2, h3 { font-stretch: 118%; text-wrap: balance; }
+  h2 { font-weight: 750; font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.1; letter-spacing: -.01em; }
+  h3 { font-weight: 680; font-size: 1.2rem; line-height: 1.3; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .5; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+}
+
+@utility wrap { width: min(74rem, 100% - clamp(2.5rem, 9vw, 7rem)); margin-inline: auto; }
+@utility block-y { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+@utility glass { background: var(--glass); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(12px); }
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .8rem 1.25rem; min-height: 2.9rem; border-radius: 6px; border: 1px solid var(--edge); color: var(--ink); font-weight: 620; line-height: 1.1; transition: border-color .2s, color .2s, background-color .2s, box-shadow .25s; }
+  .btn:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+  .btn-main { background: var(--lime); border-color: var(--lime); color: var(--on-lime); }
+  .btn-main:hover:not(:disabled) { background: color-mix(in srgb, var(--lime) 80%, white); color: var(--on-lime); border-color: var(--lime); box-shadow: 0 0 30px color-mix(in srgb, var(--lime) 45%, transparent); }
+  .btn-small { padding: .55rem .9rem; min-height: 2.5rem; font-size: .95rem; }
+  .btn:active { translate: 0 1px; }
+  .icon-btn { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--edge); color: var(--ink); transition: border-color .2s, color .2s; }
+  .icon-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .chip { display: inline-flex; align-items: center; gap: .45rem; padding: .32rem .65rem; border: 1px solid var(--line); border-radius: 6px; font-size: .95rem; font-weight: 550; }
+  .link { color: var(--cyan); text-decoration: underline; text-underline-offset: .22em; }
+}
+
+/* ---------- the sky ---------- */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky i { position: absolute; width: 85vmax; height: 85vmax; border-radius: 50%; background: radial-gradient(closest-side, var(--l), transparent); }
+.sky i:nth-child(1) { --l: var(--sky-1); right: -24vmax; top: -34vmax; }
+.sky i:nth-child(2) { --l: var(--sky-2); left: -38vmax; bottom: -42vmax; }
+.sky i:nth-child(3) { --l: var(--sky-3); left: 14vmax; top: -54vmax; }
+.sky i:nth-child(4) { --l: var(--sky-4); right: -34vmax; bottom: -50vmax; }
+.sky .grid-lines, .sky .grid-near { position: absolute; inset: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 56px 56px; }
+.sky .grid-lines { mask-image: radial-gradient(90vmax 60vmax at 70% 0%, #000 10%, transparent 75%); }
+/* the same grid again, brighter, only around the pointer */
+.sky .grid-near { opacity: 0; transition: opacity .5s; mask-image: radial-gradient(16rem at var(--mx, 50%) var(--my, 50%), #000, transparent); filter: brightness(2.6); }
+.sky.near .grid-near { opacity: 1; }
+[data-theme=light] .sky .grid-near { filter: brightness(.7) saturate(1.4); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .sky i { animation: drift-a 19s ease-in-out infinite alternate; }
+  :root:not(.still) .sky i:nth-child(2) { animation-name: drift-b; animation-duration: 23s; }
+  :root:not(.still) .sky i:nth-child(3) { animation-name: drift-c; animation-duration: 17s; }
+  :root:not(.still) .sky .grid-lines { animation: grid-slide 9s linear infinite; }
+}
+:root:has([role=dialog]) .sky i, :root:has([role=dialog]) .sky .grid-lines { animation-play-state: paused !important; }
+@keyframes drift-a { to { translate: -28vw 22vh; } }
+@keyframes drift-b { to { translate: 36vw -18vh; } }
+@keyframes drift-c { to { translate: 26vw 30vh; } }
+@keyframes grid-slide { to { background-position: 0 56px; } }
+
+/* ---------- Bit, the guide ---------- */
+.bit svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bit [data-mood] { display: none; }
+.bit[data-face=calm] [data-mood=calm], .bit[data-face=happy] [data-mood=happy], .bit[data-face=asleep] [data-mood=asleep] { display: inline; }
+.bit .pupils { translate: var(--ex, 0px) var(--ey, 0px); transition: translate .18s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .bit .body { animation: bob 3.4s ease-in-out infinite; }
+  :root:not(.still) .bit .blink { animation: blink 4.6s infinite; transform-box: fill-box; transform-origin: center; }
+  :root:not(.still) .bit .jet { animation: jet .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: top; }
+  :root:not(.still) .bit .cursor { animation: cursor 1.1s steps(1) infinite; }
+  :root:not(.still) .bit.waving .arm { animation: wave .35s ease-in-out 6 alternate; transform-origin: 118px 98px; }
+}
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes jet { to { transform: scaleY(1.35); opacity: .7; } }
+@keyframes cursor { 50% { opacity: 0; } }
+@keyframes wave { from { transform: rotate(-50deg); } to { transform: rotate(-95deg); } }
+
+/* ---------- pieces that need keyframes or drawing ---------- */
+.dash { stroke-dasharray: 5 7; }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.still) .dash { animation: dash 1s linear infinite; }
+  :root:not(.still) .spark { animation: spark 1.9s linear infinite; }
+  :root:not(.still) .invite { animation: invite 1.3s ease-out 1.5s 3; }
+}
+.spark { stroke-dasharray: .06 .94; }
+@keyframes dash { to { stroke-dashoffset: -12; } }
+@keyframes spark { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes invite { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lime) 65%, transparent); } to { box-shadow: 0 0 0 1.3rem transparent; } }
+.draft-tag { display: inline-block; padding: .1rem .4rem; border: 1px dashed #d99a1c; border-radius: 4px; color: #ffc24a; font: 600 .72rem/1.4 var(--font-mono); }
+[data-theme=light] .draft-tag { color: #7a4f00; }
+.draft-box { border-style: dashed !important; border-color: #d99a1c !important; }
+
+/* form controls */
+input[type=range] { accent-color: var(--cyan); height: 1.6rem; }
+input[type=checkbox] { accent-color: var(--cyan); width: 1.15rem; height: 1.15rem; }
+.field { width: 100%; padding: .75rem .9rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--raised); color: var(--ink); }
+.field[aria-invalid=true] { border-color: var(--warn); }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; } }

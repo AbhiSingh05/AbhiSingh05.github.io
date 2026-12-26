@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%TITLE%</title>
+<meta name="description" content="%DESCRIPTION%">
+<meta name="author" content="%NAME%">
+<meta name="theme-color" content="#070a1c">
+<link rel="canonical" href="%URL%/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="%TITLE%">
+<meta property="og:description" content="%DESCRIPTION%">
+<meta property="og:url" content="%URL%/">
+<meta property="og:image" content="%URL%/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%NAME%: %HEADLINE%">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">%PERSON%</script>
+<script>
+  /* Before the first paint, so the page never flashes in the wrong theme. */
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  /* The loading screen. It is plain HTML and CSS, so it shows before any script has arrived. */
+  body { margin: 0; background: #070a1c; }
+  [data-theme=light] body { background: #f3f4fc; }
+  #boot { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 1.4rem; background: #070a1c; color: #eef0ff; font: 500 .95rem/1.4 ui-monospace, "Cascadia Code", Menlo, monospace; transition: opacity .45s, visibility .45s; }
+  [data-theme=light] #boot { background: #f3f4fc; color: #12173a; }
+  #boot svg { width: 7.5rem; overflow: visible; }
+  #boot path { fill: none; stroke: url(#boot-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: boot-draw .9s cubic-bezier(.6,0,.2,1) both; }
+  #boot path:nth-of-type(2) { animation-delay: .15s; } #boot path:nth-of-type(3) { animation-delay: .3s; }
+  #boot i { display: block; width: 11rem; height: 3px; border-radius: 3px; background: rgb(120 135 220 / .28); overflow: hidden; }
+  #boot i::after { content: ""; display: block; height: 100%; background: linear-gradient(90deg, #3fe9ff, #9a86ff, #c6ff4a); animation: boot-bar 1.6s cubic-bezier(.3,.6,.2,1) both; }
+  #boot.done { opacity: 0; visibility: hidden; }
+  @keyframes boot-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes boot-bar { from { transform: translateX(-100%); } to { transform: translateX(-6%); } }
+  @media (prefers-reduced-motion: reduce) { #boot path, #boot i::after { animation: none; } }
+</style>
+</head>
+<body>
+<div id="boot" role="status">
+  <svg viewBox="0 0 120 64" aria-hidden="true">
+    <defs><linearGradient id="boot-ink" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#3fe9ff"/><stop offset=".6" stop-color="#9a86ff"/><stop offset="1" stop-color="#c6ff4a"/></linearGradient></defs>
+    <path pathLength="1" d="M4 58L22 6l18 52M11 40h22"/><path pathLength="1" d="M52 6v52M76 6L52 36M60 27l18 31"/><path pathLength="1" d="M114 14q-6-9-15-8q-11 2-10 12q1 8 12 12q14 4 13 15q-1 12-14 13q-10 0-14-9"/>
+  </svg>
+  <span>Starting the workshop</span><i></i>
+</div>
+<div id="root"></div>
+<noscript>
+  <style>#boot { display: none; } main { color: #eef0ff; font: 1.1rem/1.6 system-ui, sans-serif; max-width: 40rem; margin: 15vh auto; padding: 1.5rem; } a { color: #3fe9ff; }</style>
+  <main><h1>%NAME%</h1><p>%HEADLINE%</p><p>%LEAD%</p><p>This portfolio is interactive and needs JavaScript. You can also find my work on <a href="%GITHUB%">GitHub</a>.</p></main>
+</noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
