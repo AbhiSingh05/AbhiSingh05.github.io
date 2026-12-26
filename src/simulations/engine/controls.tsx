@@ -44,3 +44,9 @@ export const Code = ({ title, children }: { title: string; children: string }) =
   </div>
 );
 export const Two = ({ children }: { children: ReactNode }) => <div className="grid gap-3 md:grid-cols-2">{children}</div>;
+/** The stages of a story, with the current one marked. */
+export const Steps = ({ names, at }: { names: readonly string[]; at: number }) => (
+  <ol className="flex flex-wrap gap-2" aria-label="Stages">
+    {names.map((n, i) => <li key={n} aria-current={i === at ? "step" : undefined} className={`chip ${i === at ? "!border-cyan text-cyan" : i < at ? "text-ink" : "text-muted"}`}>{n}</li>)}
+  </ol>
+);

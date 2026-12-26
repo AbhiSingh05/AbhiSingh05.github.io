@@ -12,7 +12,7 @@ export interface Photo extends Draftable {
 }
 export interface Feature extends Draftable { text: string }
 
-export type SimId = "fullstack" | "cloud" | "vpn" | "pipeline" | "delivery" | "ratelimit" | "indexing" | "auth" | "aisec";
+export type SimId = "fullstack" | "cloud" | "vpn" | "pipeline" | "delivery" | "ratelimit" | "indexing" | "auth" | "aisec" | "agents" | "review" | "logs" | "rag" | "scale" | "apisec" | "queue" | "workflow" | "query";
 export type ArtId = SimId | "orbit" | "prompt" | "kanban";
 
 export interface ArchNode { id: string; label: string; sub: string; detail: string }

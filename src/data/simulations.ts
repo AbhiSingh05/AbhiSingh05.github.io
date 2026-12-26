@@ -66,7 +66,66 @@ export const simulations: SimInfo[] = [
     how: "No single check catches everything, so each step has its own. Text from outside is treated as content, packages must match a known checksum, tools open only what the task needs, and replies are read before they leave. The monitor is there for whatever slips past: it limits the damage, brings back the last good version and suggests a new rule for a person to review.",
     load: () => import("../simulations/aisec"),
   },
+  {
+    id: "agents", title: "AI agents", card: "Three small agents check every change, each for one thing.",
+    intro: "Send a change to three agents that work side by side. Slip a problem in, then switch the agents off and send it again. A scripted example, no real model is involved.",
+    how: "Each agent has one narrow job, which makes it easier to trust and to test than one agent that does everything. They work at the same time, so three checks take as long as one. What they find goes back to the author, and a person still decides what is merged.",
+    load: () => import("../simulations/agents"),
+  },
+  {
+    id: "review", title: "Automated code review", card: "A pull request is read, questioned, fixed and merged.",
+    intro: "Choose a made-up pull request and watch an AI reviewer go through it. A scripted example, no real model is involved.",
+    how: "Opening a pull request starts the review by itself. The reviewer reads the change, explains what could go wrong and points at the line. After a fix it reads again. It does not merge anything: it saves people the first pass, and a person has the last word.",
+    load: () => import("../simulations/review"),
+  },
+  {
+    id: "logs", title: "AI log analyst", card: "Something fails at night. Find out what, and tell the right people.",
+    intro: "Logs from three made-up services reach an analyst, which looks for the one problem behind many lines. A scripted example, no real model is involved.",
+    how: "Most of the work is sorting. Lines that describe the same problem are put together, then judged by how much harm they do. Only then does the analyst suggest a cause, open one ticket and send one message. On a quiet night it stays silent, because an alarm that always rings is ignored.",
+    load: () => import("../simulations/logs"),
+  },
+  {
+    id: "rag", title: "RAG engine", card: "Ask a handbook a question and see where the answer comes from.",
+    intro: "Ask about a made-up library in your own words. The search really runs in your browser, over eleven passages. The answer is quoted from the best match.",
+    how: "RAG stands for retrieval-augmented generation: look things up first, then answer from what was found. Real engines turn text into lists of numbers, so passages with a similar meaning end up close together, and a language model writes the answer. This small version compares words instead and quotes the passage. Either way, showing the source lets the reader check it.",
+    load: () => import("../simulations/rag"),
+  },
+  {
+    id: "scale", title: "System design at scale", card: "Raise the load and add only the part you need next.",
+    intro: "Start with one server and one database. Raise the load until something turns red, then choose what to add. The capacities are rounded, made-up numbers.",
+    how: "Growth moves the bottleneck. More servers move it to the database, a cache takes away repeated questions, a queue spreads out writes, and read replicas share the reading. Each part also brings cost and new ways to fail, so it is added when it is needed and not before.",
+    load: () => import("../simulations/scale"),
+  },
+  {
+    id: "queue", title: "Scaling on demand", card: "Slow work waits in line while more workers join.",
+    intro: "The app puts slow jobs in a queue and workers take them one by one. Start a busy hour, then let the number of workers follow the queue.",
+    how: "The app only has to write the job down, so it can answer at once. If work arrives faster than it is finished, the queue grows and nothing is lost. Automatic scaling watches the length of the queue, adds workers while it is long and removes them when it is empty.",
+    load: () => import("../simulations/queue"),
+  },
+  {
+    id: "workflow", title: "Cloud workflows", card: "One upload, three jobs side by side, and a retry when one fails.",
+    intro: "A file goes through a check, three parallel jobs and a final step. Make one of them fail and see what has to be repeated.",
+    how: "A workflow service keeps track of which steps are finished. Steps that do not depend on each other run side by side, and the next one waits for all of them. When one fails, only that one is repeated. In a real cloud each step could be a small function that runs only while there is work.",
+    load: () => import("../simulations/workflow"),
+  },
+  {
+    id: "apisec", title: "API security", card: "Three questions stand between a request and the data.",
+    intro: "Send an honest request, then three dishonest ones. Switch a check off to see what it was for.",
+    how: "Each check answers a different question. Login: who is asking? Ownership: may this person see this very record? Input: is this the kind of value we expect? Real code also passes values to the database separately from the query, so text can never turn into a command.",
+    load: () => import("../simulations/apisec"),
+  },
+  {
+    id: "query", title: "Query optimisation", card: "Same page, same traffic, 14 rows instead of 40,000.",
+    intro: "A page asks the database four times, and each time it reads the whole table. Send traffic, then turn on the two fixes. The timings are made up.",
+    how: "Slow queries hurt everyone, not only the person who asked: they hold a connection while others wait. An index finds a row in a few steps, and one combined query replaces four separate trips. Together they free the connections so quickly that the same database can serve far more people.",
+    load: () => import("../simulations/query"),
+  },
 ];
-/** The AI security demo has a section of its own. */
-export const playground = simulations.filter((s) => s.id !== "aisec");
 export const simById = (id: SimId) => simulations.find((s) => s.id === id)!;
+
+/** The cards of the playground. The AI security demo has a section of its own. */
+export const playground: { title: string; note: string; ids: SimId[] }[] = [
+  { title: "AI at work", note: "What small, supervised AI helpers can take over.", ids: ["agents", "review", "logs", "rag"] },
+  { title: "Architecture and cloud", note: "How systems grow, share work and survive failures.", ids: ["fullstack", "scale", "queue", "workflow", "cloud", "pipeline", "delivery", "ratelimit"] },
+  { title: "Security and data", note: "Who gets in, and how quickly data is found.", ids: ["apisec", "auth", "vpn", "indexing", "query"] },
+];

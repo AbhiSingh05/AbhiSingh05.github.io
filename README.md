@@ -1,6 +1,6 @@
 # Abhishek Kumar Singh: interactive portfolio
 
-A static site built with React, TypeScript, Vite, Tailwind CSS, Motion, GSAP and Three.js. It has nine working
+A static site built with React, TypeScript, Vite, Tailwind CSS, Motion, GSAP and Three.js. It has 18 working
 engineering simulations, a guided tour, dark and light themes, and one file that holds all personal content.
 
 ## Run it
@@ -67,7 +67,7 @@ be public; do not put real secrets in any `VITE_` variable, because they end up 
 src/
   components/    Shared pieces: header, tour, dialogs, guide, globe
   sections/      One file per page section
-  simulations/   Nine simulations, and engine/ which they all share
+  simulations/   18 simulations, and engine/ which they all share
   hooks/         Scroll reveals, active section, visibility
   context/       Theme and motion, open simulation and tour
   data/          All content
