@@ -43,7 +43,7 @@ export default function HeroGlobe() {
     let frame = 0, last = 0, clock = 0, spin = 0, lean = 0.42, seen = false, held: { x: number; y: number; at: number } | null = null;
     const paint = () => { arcs.forEach((a, i) => { const p = a[Math.floor(((clock * (0.16 + (i % 3) * 0.04) + i * 0.31) % 1) * 40)]; spots.setXYZ(i, p.x, p.y, p.z); }); spots.needsUpdate = true; renderer.render(scene, camera); };
     const loop = (now: number) => {
-      frame = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
+      frame = requestAnimationFrame(loop); const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; clock += dt; // a frame can carry a time from just before `last`
       if (!held) { globe.rotation.y += ((still ? 0 : 0.14) + spin) * dt; spin *= Math.exp(-dt * 1.7); } globe.rotation.x += (lean - globe.rotation.x) * Math.min(1, dt * 3); paint();
     };
     const update = () => { cancelAnimationFrame(frame); if (seen && !document.hidden && !still) { last = performance.now(); frame = requestAnimationFrame(loop); } else if (seen) paint(); };

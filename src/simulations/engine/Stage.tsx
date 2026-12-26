@@ -23,7 +23,7 @@ export function Stage({ sim, label, paused = false, preview = false, className =
       frame = requestAnimationFrame(loop);
       // Small previews are fine at 30 frames a second.
       if (preview && now - last < 30) return;
-      const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now;
       if (preview && sim.clock >= nextDemo) { if (nextDemo) sim.reset(); sim.demo(); nextDemo = sim.demoEvery; }
       sim.tick(dt); paint();
     };
